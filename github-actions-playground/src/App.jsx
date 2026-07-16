@@ -6,19 +6,19 @@ import Terminal from './Terminal';
 import './App.css';
 
 export default function App() {
-  const [currentLevelId, setCurrentLevelId] = useState(1);
+  cons[currentLevelId, setCurrentLevelId] = useState(1);
   const [code, setCode] = useState('');
   const [completedLevels, setCompletedLevels] = useState([]);
   const [score, setScore] = useState(0);
-  
+
   // Running simulation state
   const [logs, setLogs] = useState([]);
   const [isRunning, setIsRunning] = useState(false);
   const [runStatus, setRunStatus] = useState('idle'); // idle, running, success, failed
-  
+
   // Job visualizer graph state
   const [jobs, setJobs] = useState([]);
-  
+
   // Feedback card state
   const [feedback, setFeedback] = useState(null);
 
@@ -43,7 +43,7 @@ export default function App() {
 
   const runWorkflow = () => {
     if (isRunning) return;
-    
+
     setIsRunning(true);
     setRunStatus('running');
     setLogs([]);
@@ -54,7 +54,7 @@ export default function App() {
 
     // Perform verification checks
     const validationResult = currentLevel.validate(code);
-    
+
     // Start streaming simulated logs line-by-line
     let logIndex = 0;
     const baseLogs = currentLevel.simulatedLogs;
@@ -65,20 +65,20 @@ export default function App() {
         const nextLog = baseLogs[logIndex];
         activeLogs.push(nextLog);
         setLogs([...activeLogs]);
-        
+
         // Dynamically update the status of jobs on the graph during logs streaming
         updateJobStatusesFromLogs(nextLog);
-        
+
         logIndex++;
       } else {
         clearInterval(interval);
-        
+
         // Final log checks
         if (validationResult.success) {
           activeLogs.push(baseLogs[baseLogs.length - 1]); // push final success log
           setLogs([...activeLogs]);
           setRunStatus('success');
-          
+
           // Complete all jobs successfully
           setJobs(prevJobs => prevJobs.map(job => ({ ...job, status: 'success' })));
 
@@ -87,7 +87,7 @@ export default function App() {
             setCompletedLevels([...completedLevels, currentLevel.id]);
             setScore(prev => prev + currentLevel.points);
           }
-          
+
           setFeedback({
             success: true,
             title: "🎉 Lab Passed Successfully!",
@@ -99,7 +99,7 @@ export default function App() {
           activeLogs.push(`❌ Error details: ${validationResult.error}`);
           setLogs([...activeLogs]);
           setRunStatus('failed');
-          
+
           // Turn active jobs red
           setJobs(prevJobs => prevJobs.map(job => ({ ...job, status: 'failed' })));
 
@@ -110,7 +110,7 @@ export default function App() {
             professorHint: getProfessorCorrectionHint(validationResult.error)
           });
         }
-        
+
         setIsRunning(false);
       }
     }, 850); // delay step simulations for realism
@@ -131,7 +131,7 @@ export default function App() {
     } else if (logLine.includes('Running Job: release')) {
       setJobStatus('release', 'running');
     }
-    
+
     // Marking success states
     if (logLine.includes('Job lint completed') || logLine.includes('npm run lint... Success!')) {
       setJobStatus('lint', 'success');
@@ -142,7 +142,7 @@ export default function App() {
   };
 
   const setJobStatus = (jobId, status) => {
-    setJobs(prevJobs => prevJobs.map(job => 
+    setJobs(prevJobs => prevJobs.map(job =>
       job.id === jobId ? { ...job, status } : job
     ));
   };
@@ -175,7 +175,7 @@ export default function App() {
           <h1>GHA-Quest</h1>
           <span className="brand-tag">GitHub Actions Simulator</span>
         </div>
-        
+
         <div className="header-stats">
           <div className="stat-card">
             <span className="stat-label">SCORE</span>
@@ -201,7 +201,7 @@ export default function App() {
               {levels.map(level => {
                 const isCompleted = completedLevels.includes(level.id);
                 const isCurrent = level.id === currentLevelId;
-                
+
                 return (
                   <button
                     key={level.id}
@@ -225,9 +225,9 @@ export default function App() {
               <h2>{currentLevel.title}</h2>
               <span className="difficulty-badge">{currentLevel.difficulty}</span>
             </div>
-            
+
             <p className="level-description">{currentLevel.description}</p>
-            
+
             <div className="tasks-box">
               <h3>Objective Requirements:</h3>
               <ul>
@@ -269,7 +269,7 @@ export default function App() {
             currentLevel={currentLevel}
             onReset={handleReset}
           />
-          
+
           <div className="output-row">
             <div className="graph-col">
               <JobGraph jobs={jobs} currentLevel={currentLevel} />
