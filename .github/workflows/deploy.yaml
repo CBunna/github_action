@@ -19,6 +19,9 @@ jobs:
         run: npm test
   deploy:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: github-actions-playground
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
