@@ -5,8 +5,8 @@ import JobGraph from './JobGraph';
 import Terminal from './Terminal';
 import './App.css';
 
-default function App() {
-  [currentLevelId, setCurrentLevelId] = useState(1);
+export default function App() {
+  const [currentLevelId, setCurrentLevelId] = useState(1);
   const [code, setCode] = useState('');
   const [completedLevels, setCompletedLevels] = useState([]);
   const [score, setScore] = useState(0);
